@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমার পোর্টফোলিও | মডার্ন ও মিনিমাল</title>
+    
+    <!-- Google Fonts: Inter & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons (For Modern Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // এনাবল ডার্ক মোড টগল
+            theme: {
+                extend: {
+                    colors: {
+                        // Light Mode Colors
+                        lightBg: '#F8FAFC',
+                        lightCard: '#FFFFFF',
+                        lightText: '#0F172A',
+                        lightAccent: '#6366F1',
+                        lightHover: '#10B981',
+                        
+                        // Dark Mode Colors
+                        darkBg: '#0F172A',
+                        darkCard: '#1E293B',
+                        darkText: '#F1F5F9',
+                        darkAccent: '#818CF8',
+                        darkHover: '#34D399',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* কাস্টম সিএসএস ও অ্যানিমেশন */
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Scroll Reveal Effect */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typing Cursor Blink */
+        .cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* 3D Tilt Card Base Transition */
+        .tilt-card {
+            transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        /* Skill Card Glow */
+        .skill-card:hover {
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+        }
+        .dark .skill-card:hover {
+            box-shadow: 0 0 20px rgba(129, 140, 248, 0.4);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6366F1;
+            border-radius: 10px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #818CF8;
+        }
+    </style>
+</head>
+<body class="bg-lightBg text-lightText dark:bg-darkBg dark:text-darkText font-sans antialiased overflow-x-hidden selection:bg-lightAccent selection:text-white dark:selection:bg-darkAccent">
+
+    <!-- 1. Floating Navbar -->
+    <nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-5xl bg-white/70 dark:bg-[#1E293B]/70 backdrop-blur-md rounded-2xl shadow-lg z-50 transition-all duration-300 border border-gray-200 dark:border-gray-700/50">
+        <div class="px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-poppins font-bold text-xl tracking-wide text-lightAccent dark:text-darkAccent">পোর্টফোলিও<span class="text-lightHover dark:text-darkHover">.</span></a>
+            
+            <!-- Desktop Menu -->
+            <ul class="hidden md:flex space-x-8 font-medium">
+                <li><a href="#about" class="hover:text-lightAccent dark:hover:text-darkAccent transition-colors">আমার সম্পর্কে</a></li>
+                <li><a href="#education" class="hover:text-lightAccent dark:hover:text-darkAccent transition-colors">শিক্ষা</a></li>
+                <li><a href="#skills" class="hover:text-lightAccent dark:hover:text-darkAccent transition-colors">দক্ষতা</a></li>
+                <li><a href="#interests" class="hover:text-lightAccent dark:hover:text-darkAccent transition-colors">আগ্রহ</a></li>
+                <li><a href="#contact" class="hover:text-lightAccent dark:hover:text-darkAccent transition-colors">যোগাযোগ</a></li>
+            </ul>
+
+            <!-- Theme Toggle Button -->
+            <button id="theme-toggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-lightAccent">
+                <i class="ph ph-sun text-xl text-yellow-500 hidden dark:block" id="sun-icon"></i>
+                <i class="ph ph-moon text-xl text-slate-700 block dark:hidden" id="moon-icon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center pt-24 px-6 relative overflow-hidden">
+        <!-- Background decorative blobs -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-lightAccent/20 dark:bg-darkAccent/10 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-lightHover/20 dark:bg-darkHover/10 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-4xl mx-auto text-center flex flex-col items-center">
+            <!-- Profile Avatar/Card -->
+            <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-lightAccent dark:border-darkAccent shadow-2xl mb-8 transform hover:scale-105 transition-transform duration-300">
+                <!-- প্লেসহোল্ডার ইমেজ (AI নির্দেশিকা অনুযায়ী) -->
+                <img src="https://www.localpassportfamily.com/wp-content/uploads/2021/10/11-year-old-boy-birthday-gifts-683x1024.jpg" alt="Profile Avatar" class="w-full h-full object-cover">
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-poppins font-bold mb-4">
+                হ্যালো, আমি <span class="text-lightAccent dark:text-darkAccent">আহমেদ সাদমান</span>
+            </h1>
+            
+            <!-- Typing Animation Container -->
+            <h2 class="text-xl md:text-3xl font-medium text-gray-600 dark:text-gray-300 mb-8 h-10 cursor">
+                <span id="typed-text"></span>
+            </h2>
+
+            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="#" class="px-8 py-3 rounded-full bg-lightAccent dark:bg-darkAccent text-white font-semibold shadow-lg shadow-lightAccent/30 hover:bg-lightHover dark:hover:bg-darkHover hover:shadow-lightHover/40 transition-all duration-300 flex items-center justify-center gap-2">
+                    <i class="ph ph-download-simple text-xl"></i> রেজিউমে ডাউনলোড
+                </a>
+                <a href="#contact" class="px-8 py-3 rounded-full border-2 border-gray-300 dark:border-gray-600 hover:border-lightAccent dark:hover:border-darkAccent font-semibold transition-all duration-300 flex items-center justify-center gap-2">
+                    যোগাযোগ করুন
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. About Me Section -->
+    <section id="about" class="py-24 px-6 bg-white/50 dark:bg-[#1E293B]/30">
+        <div class="max-w-5xl mx-auto reveal">
+            <h2 class="text-3xl md:text-4xl font-poppins font-bold mb-12 text-center">আমার <span class="text-lightAccent dark:text-darkAccent">সম্পর্কে</span></h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-lg leading-relaxed text-gray-700 dark:text-gray-300 space-y-6">
+                    <p>
+                        আমি একজন উদ্যমী শিক্ষার্থী এবং টেক এনথুসিয়াস্ট, যার মূল লক্ষ্য হলো প্রযুক্তি ব্যবহার করে বাস্তব জীবনের সমস্যার সমাধান করা। সফটওয়্যার ডেভেলপমেন্ট এবং নতুন জিনিস শেখার প্রতি আমার প্রবল আগ্রহ আমাকে সবসময় অনুপ্রাণিত করে।
+                    </p>
+                    <p>
+                        আমার লক্ষ্য হলো এমন কিছু তৈরি করা যা মানুষের দৈনন্দিন জীবনকে আরও সহজ ও সুন্দর করে তুলবে। 
+                    </p>
+                </div>
+
+                <!-- Interactive Stats (Infographics) -->
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="bg-lightCard dark:bg-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 text-center transform hover:-translate-y-2 transition-transform">
+                        <h3 class="text-4xl font-bold text-lightAccent dark:text-darkAccent mb-2 stat-counter" data-target="2">0</h3>
+                        <p class="font-medium text-sm">বছর কোডিং অভিজ্ঞতা</p>
+                    </div>
+                    <div class="bg-lightCard dark:bg-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 text-center transform hover:-translate-y-2 transition-transform">
+                        <h3 class="text-4xl font-bold text-lightHover dark:text-darkHover mb-2 stat-counter" data-target="15">0</h3>
+                        <p class="font-medium text-sm">সম্পূর্ণ প্রজেক্ট</p>
+                    </div>
+                    <div class="bg-lightCard dark:bg-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 text-center transform hover:-translate-y-2 transition-transform">
+                        <h3 class="text-4xl font-bold text-lightAccent dark:text-darkAccent mb-2 stat-counter" data-target="10">0</h3>
+                        <p class="font-medium text-sm">অর্জিত দক্ষতা</p>
+                    </div>
+                    <div class="bg-lightCard dark:bg-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 text-center transform hover:-translate-y-2 transition-transform">
+                        <h3 class="text-4xl font-bold text-lightHover dark:text-darkHover mb-2 stat-counter" data-target="3">0</h3>
+                        <p class="font-medium text-sm">অ্যাওয়ার্ড ও স্বীকৃতি</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Education Section (Vertical Timeline) -->
+    <section id="education" class="py-24 px-6">
+        <div class="max-w-4xl mx-auto reveal">
+            <h2 class="text-3xl md:text-4xl font-poppins font-bold mb-16 text-center">শিক্ষাগত <span class="text-lightHover dark:text-darkHover">যোগ্যতা</span></h2>
+            
+            <div class="relative border-l-4 border-lightAccent/30 dark:border-darkAccent/30 ml-4 md:ml-1/2 space-y-12">
+                
+                <!-- Timeline Item 1 -->
+                <div class="relative pl-8 md:pl-0 reveal">
+                    <!-- Timeline Dot -->
+                    <div class="absolute -left-[14px] md:left-1/2 md:-translate-x-1/2 top-0 w-6 h-6 bg-lightHover dark:bg-darkHover rounded-full border-4 border-lightBg dark:border-darkBg shadow-lg"></div>
+                    
+                    <div class="md:w-1/2 md:pr-12 md:text-right ml-auto md:ml-0">
+                        <div class="bg-lightCard dark:bg-darkCard p-6 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700/50 hover:shadow-lg transition-shadow">
+                            <span class="text-sm font-semibold text-lightAccent dark:text-darkAccent block mb-2">২০২৩ - বর্তমান</span>
+                            <h3 class="text-xl font-bold mb-1">বি.এসসি ইন কম্পিউটার সায়েন্স</h3>
+                            <p class="text-gray-600 dark:text-gray-400">ঢাকা বিশ্ববিদ্যালয়</p>
+                            <p class="text-sm mt-3 text-gray-500">সিজিপিএ: ৩.৮০/৪.০০ (চলমান)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative pl-8 md:pl-0 reveal">
+                    <div class="absolute -left-[14px] md:left-1/2 md:-translate-x-1/2 top-0 w-6 h-6 bg-lightAccent dark:bg-darkAccent rounded-full border-4 border-lightBg dark:border-darkBg shadow-lg"></div>
+                    
+                    <div class="md:w-1/2 md:pl-12 ml-auto">
+                        <div class="bg-lightCard dark:bg-darkCard p-6 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700/50 hover:shadow-lg transition-shadow">
+                            <span class="text-sm font-semibold text-lightAccent dark:text-darkAccent block mb-2">২০২১ - ২০২৩</span>
+                            <h3 class="text-xl font-bold mb-1">উচ্চ মাধ্যমিক (বিজ্ঞান)</h3>
+                            <p class="text-gray-600 dark:text-gray-400">নটর ডেম কলেজ, ঢাকা</p>
+                            <p class="text-sm mt-3 text-gray-500">জিপিএ: ৫.০০/৫.০০</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Skills Section (Interactive Grid) -->
+    <section id="skills" class="py-24 px-6 bg-white/50 dark:bg-[#1E293B]/30">
+        <div class="max-w-5xl mx-auto reveal">
+            <h2 class="text-3xl md:text-4xl font-poppins font-bold mb-12 text-center">আমার <span class="text-lightAccent dark:text-darkAccent">দক্ষতা</span></h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Skill 1 -->
+                <div class="skill-card bg-lightCard dark:bg-[#0F172A] p-6 rounded-2xl flex flex-col items-center justify-center gap-4 border border-gray-100 dark:border-gray-700/50 transition-all duration-300 cursor-pointer">
+                    <i class="ph-fill ph-file-html text-5xl text-orange-500"></i>
+                    <h4 class="font-semibold">HTML & CSS</h4>
+                </div>
+                <!-- Skill 2 -->
+                <div class="skill-card bg-lightCard dark:bg-[#0F172A] p-6 rounded-2xl flex flex-col items-center justify-center gap-4 border border-gray-100 dark:border-gray-700/50 transition-all duration-300 cursor-pointer">
+                    <i class="ph-fill ph-file-js text-5xl text-yellow-400"></i>
+                    <h4 class="font-semibold">JavaScript</h4>
+                </div>
+                <!-- Skill 3 -->
+                <div class="skill-card bg-lightCard dark:bg-[#0F172A] p-6 rounded-2xl flex flex-col items-center justify-center gap-4 border border-gray-100 dark:border-gray-700/50 transition-all duration-300 cursor-pointer">
+                    <i class="ph-fill ph-atom text-5xl text-cyan-400"></i>
+                    <h4 class="font-semibold">React JS</h4>
+                </div>
+                <!-- Skill 4 -->
+                <div class="skill-card bg-lightCard dark:bg-[#0F172A] p-6 rounded-2xl flex flex-col items-center justify-center gap-4 border border-gray-100 dark:border-gray-700/50 transition-all duration-300 cursor-pointer">
+                    <i class="ph-fill ph-wind text-5xl text-teal-400"></i>
+                    <h4 class="font-semibold">Tailwind CSS</h4>
+                </div>
+                <!-- Skill 5 -->
+                <div class="skill-card bg-lightCard dark:bg-[#0F172A] p-6 rounded-2xl flex flex-col items-center justify-center gap-4 border border-gray-100 dark:border-gray-700/50 transition-all duration-300 cursor-pointer">
+                    <i class="ph-fill ph-users text-5xl text-lightAccent"></i>
+                    <h4 class="font-semibold">Leadership</h4>
+                </div>
+                <!-- Skill 6 -->
+                <div class="skill-card bg-lightCard dark:bg-[#0F172A] p-6 rounded-2xl flex flex-col items-center justify-center gap-4 border border-gray-100 dark:border-gray-700/50 transition-all duration-300 cursor-pointer">
+                    <i class="ph-fill ph-microphone-stage text-5xl text-purple-500"></i>
+                    <h4 class="font-semibold">Public Speaking</h4>
+                </div>
+                 <!-- Skill 7 -->
+                 <div class="skill-card bg-lightCard dark:bg-[#0F172A] p-6 rounded-2xl flex flex-col items-center justify-center gap-4 border border-gray-100 dark:border-gray-700/50 transition-all duration-300 cursor-pointer">
+                    <i class="ph-fill ph-git-branch text-5xl text-red-500"></i>
+                    <h4 class="font-semibold">Git & GitHub</h4>
+                </div>
+                 <!-- Skill 8 -->
+                 <div class="skill-card bg-lightCard dark:bg-[#0F172A] p-6 rounded-2xl flex flex-col items-center justify-center gap-4 border border-gray-100 dark:border-gray-700/50 transition-all duration-300 cursor-pointer">
+                    <i class="ph-fill ph-figma-logo text-5xl text-pink-500"></i>
+                    <h4 class="font-semibold">UI/UX Design</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Interests Section (3D Tilt Cards) -->
+    <section id="interests" class="py-24 px-6 overflow-hidden">
+        <div class="max-w-5xl mx-auto reveal">
+            <h2 class="text-3xl md:text-4xl font-poppins font-bold mb-12 text-center">ব্যক্তিগত <span class="text-lightHover dark:text-darkHover">আগ্রহ</span></h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Interest 1 -->
+                <div class="tilt-card bg-lightCard dark:bg-darkCard rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 p-8 text-center relative group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-lightAccent/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <i class="ph ph-camera text-6xl text-lightAccent dark:text-darkAccent mb-4 inline-block"></i>
+                    <h3 class="text-xl font-bold mb-2">ফটোগ্রাফি</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">প্রকৃতি এবং মানুষের দৈনন্দিন জীবনের মুহূর্ত লেন্সবন্দি করতে পছন্দ করি।</p>
+                </div>
+                <!-- Interest 2 -->
+                <div class="tilt-card bg-lightCard dark:bg-darkCard rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 p-8 text-center relative group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-lightHover/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <i class="ph ph-book-open text-6xl text-lightHover dark:text-darkHover mb-4 inline-block"></i>
+                    <h3 class="text-xl font-bold mb-2">বই পড়া</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">প্রযুক্তি, সাইন্স-ফিকশন এবং আত্ম-উন্নয়নমূলক বই পড়ার তীব্র আগ্রহ।</p>
+                </div>
+                <!-- Interest 3 -->
+                <div class="tilt-card bg-lightCard dark:bg-darkCard rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 p-8 text-center relative group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <i class="ph ph-airplane-tilt text-6xl text-purple-500 mb-4 inline-block"></i>
+                    <h3 class="text-xl font-bold mb-2">ভ্রমণ</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">নতুন জায়গা এক্সপ্লোর করা এবং ভিন্ন সংস্কৃতির মানুষের সাথে মিশতে ভালো লাগে।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Contact & Footer -->
+    <section id="contact" class="py-24 px-6 bg-lightAccent/[0.03] dark:bg-[#1E293B]/50 border-t border-gray-200 dark:border-gray-800">
+        <div class="max-w-4xl mx-auto reveal">
+            <h2 class="text-3xl md:text-4xl font-poppins font-bold mb-12 text-center">যোগাযোগ <span class="text-lightAccent dark:text-darkAccent">করুন</span></h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Info & Socials -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">কানেক্টেড থাকুন</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-8">
+                        যেকোনো প্রজেক্ট, কোলাবোরেশন বা সাধারণ আড্ডার জন্য আমাকে মেসেজ দিতে পারেন। আমি যত দ্রুত সম্ভব উত্তর দেওয়ার চেষ্টা করবো।
+                    </p>
+                    
+                    <div class="flex space-x-4">
+                        <!-- Social Icons with hover effect -->
+                        <a href="#" class="w-12 h-12 rounded-full bg-lightCard dark:bg-darkBg flex items-center justify-center shadow-md hover:bg-lightAccent hover:text-white dark:hover:bg-darkAccent transition-all transform hover:-translate-y-1">
+                            <i class="ph-fill ph-linkedin-logo text-2xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-lightCard dark:bg-darkBg flex items-center justify-center shadow-md hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-black transition-all transform hover:-translate-y-1">
+                            <i class="ph-fill ph-github-logo text-2xl"></i>
+                        </a>
+                        <a href="mailto:example@email.com" class="w-12 h-12 rounded-full bg-lightCard dark:bg-darkBg flex items-center justify-center shadow-md hover:bg-red-500 hover:text-white transition-all transform hover:-translate-y-1">
+                            <i class="ph-fill ph-envelope-simple text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Animated Form -->
+                <div>
+                    <form id="contactForm" class="space-y-4" onsubmit="event.preventDefault(); handleFormSubmit();">
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="name">আপনার নাম</label>
+                            <input type="text" id="name" required class="w-full px-4 py-3 rounded-lg bg-lightCard dark:bg-darkBg border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-lightAccent dark:focus:ring-darkAccent transition-shadow" placeholder="জন ডো">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="email">ইমেইল ঠিকানা</label>
+                            <input type="email" id="email" required class="w-full px-4 py-3 rounded-lg bg-lightCard dark:bg-darkBg border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-lightAccent dark:focus:ring-darkAccent transition-shadow" placeholder="john@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="message">মেসেজ</label>
+                            <textarea id="message" rows="4" required class="w-full px-4 py-3 rounded-lg bg-lightCard dark:bg-darkBg border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-lightAccent dark:focus:ring-darkAccent transition-shadow resize-none" placeholder="আপনার মেসেজ লিখুন..."></textarea>
+                        </div>
+                        <button type="submit" id="submitBtn" class="w-full py-3 rounded-lg bg-lightAccent dark:bg-darkAccent text-white font-bold hover:bg-lightHover dark:hover:bg-darkHover transition-colors flex justify-center items-center gap-2">
+                            <span>পাঠিয়ে দিন</span> <i class="ph ph-paper-plane-right"></i>
+                        </button>
+                        <!-- Success Message -->
+                        <div id="formSuccess" class="hidden text-green-600 dark:text-green-400 text-sm mt-2 text-center font-medium">
+                            <i class="ph ph-check-circle"></i> মেসেজ সফলভাবে পাঠানো হয়েছে!
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center border-t border-gray-200 dark:border-gray-800 text-sm text-gray-500 dark:text-gray-400">
+        <p>&copy; 2026 আহমেদ সাদমান। সর্বস্বত্ব সংরক্ষিত।</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // 1. Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        // Check Local Storage or System Preference
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+        } else {
+            htmlElement.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+            if (htmlElement.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // 2. Typing Animation
+        const words = ["একজন ছাত্র", "ওয়েব ডেভেলপার", "টেক এনথুসিয়াস্ট"];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typedTextSpan = document.getElementById("typed-text");
+
+        function typeEffect() {
+            const currentWord = words[wordIndex];
+            
+            if (isDeleting) {
+                typedTextSpan.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typedTextSpan.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                typeSpeed = 2000; // Pause at end
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                typeSpeed = 500; // Pause before next word
+            }
+
+            setTimeout(typeEffect, typeSpeed);
+        }
+        
+        // Start typing effect on load
+        document.addEventListener("DOMContentLoaded", typeEffect);
+
+        // 3. Scroll Reveal & Infographic Counters (Intersection Observer)
+        const reveals = document.querySelectorAll('.reveal');
+        const counters = document.querySelectorAll('.stat-counter');
+        let animatedCounters = false;
+
+        const revealOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Animate counters if About section is in view
+                    if(entry.target.querySelector('.stat-counter') && !animatedCounters) {
+                        animateCounters();
+                        animatedCounters = true;
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+
+        reveals.forEach(reveal => revealOnScroll.observe(reveal));
+
+        // Counter Animation Function
+        function animateCounters() {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const duration = 2000; // 2 seconds
+                const increment = target / (duration / 16); // 60fps
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current) + '+';
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = target + '+';
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        // 4. 3D Tilt Effect for Interests Cards
+        const tiltCards = document.querySelectorAll('.tilt-card');
+        
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -10; // Max 10 degree tilt
+                const rotateY = ((x - centerX) / centerX) * 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+            });
+        });
+
+        // 5. Form Validation Feedback Simulation
+        function handleFormSubmit() {
+            const btn = document.getElementById('submitBtn');
+            const successMsg = document.getElementById('formSuccess');
+            const originalText = btn.innerHTML;
+
+            // Loading state
+            btn.innerHTML = `<i class="ph ph-spinner animate-spin"></i> পাঠানো হচ্ছে...`;
+            btn.disabled = true;
+            btn.classList.add('opacity-70');
+
+            // Simulate API Call (Formspree/Netlify)
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-70');
+                
+                document.getElementById('contactForm').reset();
+                successMsg.classList.remove('hidden');
+                
+                // Hide success message after 4 seconds
+                setTimeout(() => {
+                    successMsg.classList.add('hidden');
+                }, 4000);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
